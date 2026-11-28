@@ -6,15 +6,42 @@ import { createClient } from '@/lib/supabase/server'
 import type { ActionResponse, ProductoConMedia, UploadedMediaDraft } from '@/types'
 
 const PORTFOLIO_BUCKET = 'portfolio'
+const SAFE_STORAGE_PATH_REGEX = /^[a-z0-9-_]+\/[a-zA-Z0-9._-]+$/
+
+function isTrustedMediaUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl)
+    if (parsed.protocol !== 'https:') return false
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    if (supabaseUrl) {
+      const expectedHost = new URL(supabaseUrl).hostname
+      if (parsed.hostname !== expectedHost) return false
+      return parsed.pathname.startsWith('/storage/v1/object/public/portfolio/')
+    }
+    return parsed.hostname.endsWith('.supabase.co')
+  } catch {
+    return false
+  }
+}
+
+const safeStoragePathSchema = z
+  .string()
+  .refine(
+    (val) => !val.includes('..') && SAFE_STORAGE_PATH_REGEX.test(val),
+    'Ruta de almacenamiento inválida'
+  )
 
 const mediaDraftSchema = z.object({
   id: z.string().uuid().optional(),
-  url: z.string().url('La URL del archivo multimedia no es válida'),
-  storage_path: z.string().nullable(),
+  url: z
+    .string()
+    .url('La URL del archivo multimedia no es válida')
+    .refine(isTrustedMediaUrl, 'La URL multimedia debe pertenecer al bucket oficial'),
+  storage_path: safeStoragePathSchema.nullable(),
   tipo: z.enum(['IMAGEN', 'VIDEO']),
   rol: z.enum(['PRESENTACION', 'GALERIA']).optional().default('GALERIA'),
   orden: z.number().int().min(0),
-  alt_text: z.string().nullable(),
+  alt_text: z.string().max(200).nullable(),
 })
 
 const createProductSchema = z.object({
@@ -31,7 +58,7 @@ const createProductSchema = z.object({
 
 const updateProductSchema = createProductSchema.extend({
   id: z.string().uuid('ID de producto inválido'),
-  removedStoragePaths: z.array(z.string()).optional(),
+  removedStoragePaths: z.array(safeStoragePathSchema).optional(),
 })
 
 export async function createProductAction(input: {
@@ -213,34 +240,33 @@ export async function updateProductAction(input: {
 
 export async function deleteProductAction(
   productId: string,
-  knownStoragePaths?: string[]
+  _knownStoragePaths?: string[]
 ): Promise<ActionResponse> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const idParsed = z.string().uuid('ID de producto inválido').safeParse(productId)
+  if (!idParsed.success) {
+    return { success: false, message: 'ID de producto inválido.' }
+  }
 
-  if (!user) {
+  const supabase = await createClient()
+
+  // Validar sesión y obtener rutas confiables desde la DB en paralelo
+  const [authResult, mediaResult] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.from('media').select('storage_path').eq('producto_id', idParsed.data),
+  ])
+
+  if (!authResult.data.user) {
     return { success: false, message: 'No autorizado. Iniciá sesión nuevamente.' }
   }
 
-  let storagePaths = (knownStoragePaths || []).filter(Boolean)
-
-  if (knownStoragePaths === undefined) {
-    const { data: mediaList } = await supabase
-      .from('media')
-      .select('storage_path')
-      .eq('producto_id', productId)
-
-    storagePaths = (mediaList || [])
-      .map((m) => m.storage_path)
-      .filter((p): p is string => Boolean(p))
-  }
+  const storagePaths = (mediaResult.data || [])
+    .map((m) => m.storage_path)
+    .filter((p): p is string => Boolean(p) && SAFE_STORAGE_PATH_REGEX.test(p!))
 
   const { error: deleteError } = await supabase
     .from('productos')
     .delete()
-    .eq('id', productId)
+    .eq('id', idParsed.data)
 
   if (deleteError) {
     return {

@@ -5,10 +5,19 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Lock, Mail, Loader2 } from 'lucide-react'
 
+function sanitizeRedirectPath(raw: string | null): string {
+  if (!raw) return '/admin'
+  // Previene Open Redirect (ej: //evil.com, https://evil.com, /\evil.com)
+  if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) {
+    return '/admin'
+  }
+  return raw
+}
+
 function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const redirectTo = searchParams.get('redirectTo') || '/admin'
+  const redirectTo = sanitizeRedirectPath(searchParams.get('redirectTo'))
   const queryError = searchParams.get('error')
 
   const [email, setEmail] = useState('')
