@@ -1,5 +1,6 @@
 import InfiniteSpiral from '@/components/ui/infinite-spiral'
 import HowWeWorkLazy from '@/components/home/how-we-work-lazy'
+import ContactSection from '@/components/home/contact-section'
 import { HeroDesktopContent, HeroMobileContent, HeroDesktopSpiral, HeroMobileSpiral } from '@/components/home/hero-animated'
 import AuroraLazy from '@/components/ui/aurora-lazy'
 import { ArrowDown } from 'lucide-react'
@@ -165,6 +166,11 @@ export default async function HomePage() {
           4. SECCIÓN CÓMO TRABAJAMOS (SCROLL EXPAND + GRAINIENT + TIMELINE HORIZONTAL)
          ========================================================================= */}
       <HowWeWorkLazy />
+
+      {/* =========================================================================
+          5. SECCIÓN CONTACTO DIRECTO (RESEND)
+         ========================================================================= */}
+      <ContactSection />
 
     </div>
   )
