@@ -43,13 +43,13 @@ export function HeroDesktopContent({ whatsappUrl }: HeroDesktopProps) {
         </motion.p>
       </div>
 
-      {/* Slogan entrando desde la izquierda */}
+      {/* Slogan entrando desde la izquierda (visible desde SSR para no retrasar LCP) */}
       <motion.p
-        initial={{ x: -50, opacity: 0 }}
+        initial={{ x: -20, opacity: 1 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{
-          delay: 0.55,
-          duration: 0.8,
+          delay: 0.1,
+          duration: 0.45,
           ease: EASE_OUT,
         }}
         className="text-[#57534E] text-base lg:text-lg max-w-lg leading-relaxed"
@@ -122,13 +122,13 @@ export function HeroMobileContent() {
           </motion.p>
         </div>
 
-        {/* Slogan entrando desde la izquierda */}
+        {/* Slogan entrando desde la izquierda (visible desde SSR para no retrasar LCP) */}
         <motion.p
-          initial={{ x: -40, opacity: 0 }}
+          initial={{ x: -20, opacity: 1 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{
-            delay: 0.55,
-            duration: 0.8,
+            delay: 0.1,
+            duration: 0.45,
             ease: EASE_OUT,
           }}
           className="text-[#57534E] text-sm sm:text-base leading-relaxed pt-4 max-w-xs sm:max-w-sm"

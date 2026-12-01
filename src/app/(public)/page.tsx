@@ -1,7 +1,7 @@
 import InfiniteSpiral from '@/components/ui/infinite-spiral'
 import HowWeWorkLazy from '@/components/home/how-we-work-lazy'
 import { HeroDesktopContent, HeroMobileContent, HeroDesktopSpiral, HeroMobileSpiral } from '@/components/home/hero-animated'
-import Aurora from '@/components/ui/aurora'
+import AuroraLazy from '@/components/ui/aurora-lazy'
 import { ArrowDown } from 'lucide-react'
 import { getSpiralWineImages } from '@/lib/data/products'
 import { buildWhatsAppLink } from '@/lib/whatsapp'
@@ -35,7 +35,7 @@ export default async function HomePage() {
           1. HERO EN MOBILE (lg:hidden) - 100dvh con fondo Aurora + nombre centrado
          ========================================================================= */}
       <section className="lg:hidden relative w-full h-[100dvh] flex flex-col items-center justify-center text-center px-4 overflow-hidden bg-[#F6F3EC]">
-        <Aurora
+        <AuroraLazy
           colorStops={['#F0D79E', '#9AA484', '#DDC385']}
           amplitude={1.05}
           blend={0.58}
@@ -138,6 +138,7 @@ export default async function HomePage() {
                 centerScale={1.15}
                 edgeFade={0.35}
                 fadeEdges={true}
+                prioritizeImages={true}
                 className="h-full w-full"
               />
             </div>

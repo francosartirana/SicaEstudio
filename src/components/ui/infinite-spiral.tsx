@@ -34,6 +34,7 @@ export interface InfiniteSpiralProps {
   grayscale?: number
   className?: string
   fadeEdges?: boolean
+  prioritizeImages?: boolean
 }
 
 type NormalizedItem = InfiniteSpiralItem & { alt: string }
@@ -67,6 +68,7 @@ export default function InfiniteSpiral({
   grayscale = 0,
   className = '',
   fadeEdges = true,
+  prioritizeImages = false,
 }: InfiniteSpiralProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<Array<HTMLAnchorElement | HTMLDivElement | null>>([])
@@ -123,6 +125,11 @@ export default function InfiniteSpiral({
     window.addEventListener('scroll', handleScroll, { passive: true })
 
     const render = (time: number) => {
+      if (!visibleRef.current || bounds.width <= 0 || bounds.height <= 0) {
+        previousTime = time
+        frameId = requestAnimationFrame(render)
+        return
+      }
       const delta = Math.min((time - previousTime) / 1000, 0.05)
       previousTime = time
       const autoEnabled = animationMode === 'auto' || animationMode === 'all'
@@ -288,7 +295,7 @@ export default function InfiniteSpiral({
               alt={item.alt || ''}
               fill
               sizes="(max-width: 1024px) 150px, 220px"
-              priority={index < 3}
+              priority={prioritizeImages && index < 3}
               draggable={false}
               style={imageStyle}
             />
