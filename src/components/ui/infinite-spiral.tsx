@@ -292,7 +292,7 @@ export default function InfiniteSpiral({
               alt={item.alt || ''}
               fill
               sizes="(max-width: 1024px) 150px, 220px"
-              priority={index < 5}
+              priority={index < 3}
               draggable={false}
               style={imageStyle}
             />

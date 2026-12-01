@@ -239,6 +239,7 @@ export default function HowWeWorkSection() {
                 <button
                   key={idx}
                   type="button"
+                  tabIndex={-1}
                   onClick={() => scrollToPanel(idx)}
                   aria-label={idx === 0 ? 'Ir al inicio' : `Ir al paso ${idx}`}
                   className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${

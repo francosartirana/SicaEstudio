@@ -1,5 +1,5 @@
 import InfiniteSpiral from '@/components/ui/infinite-spiral'
-import HowWeWorkSection from '@/components/home/how-we-work-section'
+import HowWeWorkLazy from '@/components/home/how-we-work-lazy'
 import { HeroDesktopContent, HeroMobileContent, HeroDesktopSpiral, HeroMobileSpiral } from '@/components/home/hero-animated'
 import Aurora from '@/components/ui/aurora'
 import { ArrowDown } from 'lucide-react'
@@ -163,7 +163,7 @@ export default async function HomePage() {
       {/* =========================================================================
           4. SECCIÓN CÓMO TRABAJAMOS (SCROLL EXPAND + GRAINIENT + TIMELINE HORIZONTAL)
          ========================================================================= */}
-      <HowWeWorkSection />
+      <HowWeWorkLazy />
 
     </div>
   )
