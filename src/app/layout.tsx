@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Geist, Geist_Mono, Playfair_Display } from 'next/font/google'
 import './globals.css'
 
@@ -40,23 +41,19 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased scroll-smooth`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var p = new URLSearchParams(window.location.search);
-                  if (p.get('intro') === '1' || !sessionStorage.getItem('sica_intro_seen')) {
-                    document.documentElement.classList.add('sica-intro-active');
-                  }
-                } catch(e) {}
-              })();
-            `,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-[#FAF7F0] text-[#1C1917] selection:bg-[#F0D79E] selection:text-[#1C1917]">
+        <Script id="sica-intro-init" strategy="beforeInteractive">
+          {`
+            (function() {
+              try {
+                var p = new URLSearchParams(window.location.search);
+                if (p.get('intro') === '1' || !sessionStorage.getItem('sica_intro_seen')) {
+                  document.documentElement.classList.add('sica-intro-active');
+                }
+              } catch(e) {}
+            })();
+          `}
+        </Script>
         {children}
       </body>
     </html>

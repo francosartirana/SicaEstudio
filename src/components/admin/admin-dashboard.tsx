@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
 import {
   Plus,
   Trash2,
@@ -57,6 +58,14 @@ interface AdminDashboardProps {
 }
 
 type AdminView = 'general' | 'productos' | 'categorias'
+
+const EASE_OUT = [0.16, 1, 0.3, 1] as const
+const SPRING_SOFT = { type: 'spring', stiffness: 360, damping: 28, mass: 0.85 } as const
+
+const GLASS_CARD =
+  'bg-white/65 backdrop-blur-xl border border-white/80 ring-1 ring-[#E8DECF]/70 shadow-[0_10px_34px_rgba(28,25,23,0.06),inset_0_1px_0_rgba(255,255,255,0.85)]'
+const GLASS_SUBCARD =
+  'bg-[#FAF7F0]/60 backdrop-blur-md border border-[#E8DECF]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]'
 
 export function AdminDashboard({
   initialCategories,
@@ -564,12 +573,21 @@ export function AdminDashboard({
 
   // Sub-bloque reutilizable de Categorías (para Bento lateral o vista dedicada)
   const categoriesCardContent = (
-    <div className="bg-white rounded-3xl border border-[#E8DECF] p-5 shadow-[0_6px_24px_rgba(28,25,23,0.03)] flex flex-col gap-5 h-full">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: EASE_OUT }}
+      className={`${GLASS_CARD} rounded-3xl p-5 flex flex-col gap-5 h-full`}
+    >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-2xl bg-[#F5EFE6] border border-[#E8DECF] flex items-center justify-center text-[#5A6347]">
+          <motion.div
+            whileHover={{ rotate: -6, scale: 1.06 }}
+            transition={SPRING_SOFT}
+            className="w-9 h-9 rounded-2xl bg-[#F5EFE6]/80 backdrop-blur-md border border-[#E8DECF] flex items-center justify-center text-[#5A6347]"
+          >
             <FolderOpen className="w-4 h-4" />
-          </div>
+          </motion.div>
           <div>
             <h2 className="font-serif font-bold text-lg text-[#1C1917] leading-tight">
               Categorías
@@ -585,7 +603,7 @@ export function AdminDashboard({
       {/* Form rápido para crear categoría */}
       <form
         onSubmit={handleCreateCategory}
-        className="p-3.5 rounded-2xl bg-[#FAF7F0] border border-[#E8DECF]/90 space-y-2.5"
+        className={`p-3.5 rounded-2xl ${GLASS_SUBCARD} space-y-2.5`}
       >
         <input
           type="text"
@@ -594,7 +612,7 @@ export function AdminDashboard({
           onChange={(e) => setNewCatNombre(e.target.value)}
           placeholder="Nombre (ej: Etiquetas de Autor)"
           aria-label="Nombre de nueva categoría"
-          className="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/80 focus:outline-none focus:border-[#A18417]"
+          className="w-full px-3 py-2 text-xs sm:text-sm bg-white/80 backdrop-blur-sm border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/80 focus:outline-none focus:border-[#A18417] focus:bg-white transition"
         />
         <div className="flex gap-2">
           <input
@@ -603,109 +621,143 @@ export function AdminDashboard({
             onChange={(e) => setNewCatSlug(e.target.value)}
             placeholder="slug-opcional"
             aria-label="Slug de nueva categoría"
-            className="flex-1 min-w-0 px-3 py-2 text-xs font-mono bg-white border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/70 focus:outline-none focus:border-[#A18417]"
+            className="flex-1 min-w-0 px-3 py-2 text-xs font-mono bg-white/80 backdrop-blur-sm border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/70 focus:outline-none focus:border-[#A18417] focus:bg-white transition"
           />
-          <button
+          <motion.button
             type="submit"
             disabled={isPending}
-            className="px-4 py-2 rounded-xl bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F0] text-xs font-medium transition disabled:opacity-50 cursor-pointer shrink-0"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={SPRING_SOFT}
+            className="px-4 py-2 rounded-xl bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F0] text-xs font-medium transition disabled:opacity-50 cursor-pointer shrink-0 shadow-sm"
           >
             {isPending ? '...' : 'Agregar'}
-          </button>
+          </motion.button>
         </div>
       </form>
 
       {/* Lista de categorías */}
-      <div className="divide-y divide-[#E8DECF]/70 flex-1">
+      <div className="divide-y divide-[#E8DECF]/60 flex-1">
         {initialCategories.length === 0 ? (
-          <p className="text-xs text-[#78716C] py-6 text-center">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-xs text-[#78716C] py-6 text-center"
+          >
             No hay categorías creadas todavía.
-          </p>
+          </motion.p>
         ) : (
-          initialCategories.map((cat) => (
-            <div
-              key={cat.id}
-              className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-2"
-            >
-              {editingCatId === cat.id ? (
-                <div className="flex-1 flex flex-col gap-2">
-                  <input
-                    type="text"
-                    value={editCatNombre}
-                    onChange={(e) => setEditCatNombre(e.target.value)}
-                    className="w-full px-2.5 py-1.5 text-xs bg-[#FAF7F0] border border-[#DDC385] rounded-lg focus:outline-none"
-                  />
-                  <input
-                    type="text"
-                    value={editCatSlug}
-                    onChange={(e) => setEditCatSlug(e.target.value)}
-                    className="w-full px-2.5 py-1.5 text-xs font-mono bg-[#FAF7F0] border border-[#DDC385] rounded-lg focus:outline-none"
-                  />
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => handleUpdateCategory(cat.id)}
-                      disabled={isPending}
-                      className="px-3 py-1 rounded-lg bg-[#1C1917] text-[#FAF7F0] text-xs font-medium cursor-pointer"
-                    >
-                      Guardar
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEditingCatId(null)}
-                      className="px-2.5 py-1 rounded-lg border border-[#E8DECF] text-[#57534E] text-xs cursor-pointer"
-                    >
-                      Cancelar
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <>
-                  <div className="min-w-0">
-                    <p className="font-semibold text-sm text-[#1C1917] truncate">
-                      {cat.nombre}
-                    </p>
-                    <p className="text-[11px] text-[#57534E] font-mono truncate">
-                      /{cat.slug}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => startEditCategory(cat)}
-                      className="p-2 text-[#57534E] hover:text-[#1C1917] rounded-xl hover:bg-[#F5EFE6] transition cursor-pointer"
-                      aria-label={`Editar categoría ${cat.nombre}`}
-                      title="Editar categoría"
-                    >
-                      <Pencil className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteCategory(cat)}
-                      className="p-2 text-[#78716C] hover:text-red-700 rounded-xl hover:bg-red-50 transition cursor-pointer"
-                      aria-label={`Eliminar categoría ${cat.nombre}`}
-                      title="Eliminar categoría"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          ))
+          <AnimatePresence initial={false}>
+            {initialCategories.map((cat, index) => (
+              <motion.div
+                key={cat.id}
+                layout
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 10 }}
+                transition={{ duration: 0.28, delay: Math.min(index * 0.03, 0.2), ease: EASE_OUT }}
+                className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-2 rounded-xl px-1.5 -mx-1.5 hover:bg-white/45 transition-colors"
+              >
+                {editingCatId === cat.id ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex-1 flex flex-col gap-2"
+                  >
+                    <input
+                      type="text"
+                      value={editCatNombre}
+                      onChange={(e) => setEditCatNombre(e.target.value)}
+                      className="w-full px-2.5 py-1.5 text-xs bg-white/85 border border-[#DDC385] rounded-lg focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={editCatSlug}
+                      onChange={(e) => setEditCatSlug(e.target.value)}
+                      className="w-full px-2.5 py-1.5 text-xs font-mono bg-white/85 border border-[#DDC385] rounded-lg focus:outline-none"
+                    />
+                    <div className="flex items-center gap-1.5">
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => handleUpdateCategory(cat.id)}
+                        disabled={isPending}
+                        className="px-3 py-1 rounded-lg bg-[#1C1917] text-[#FAF7F0] text-xs font-medium cursor-pointer"
+                      >
+                        Guardar
+                      </motion.button>
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setEditingCatId(null)}
+                        className="px-2.5 py-1 rounded-lg border border-[#E8DECF] bg-white/60 text-[#57534E] text-xs cursor-pointer"
+                      >
+                        Cancelar
+                      </motion.button>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm text-[#1C1917] truncate">
+                        {cat.nombre}
+                      </p>
+                      <p className="text-[11px] text-[#57534E] font-mono truncate">
+                        /{cat.slug}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.08 }}
+                        whileTap={{ scale: 0.92 }}
+                        onClick={() => startEditCategory(cat)}
+                        className="p-2 text-[#57534E] hover:text-[#1C1917] rounded-xl hover:bg-white/75 transition cursor-pointer"
+                        aria-label={`Editar categoría ${cat.nombre}`}
+                        title="Editar categoría"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </motion.button>
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.08 }}
+                        whileTap={{ scale: 0.92 }}
+                        onClick={() => handleDeleteCategory(cat)}
+                        className="p-2 text-[#78716C] hover:text-red-700 rounded-xl hover:bg-red-50/80 transition cursor-pointer"
+                        aria-label={`Eliminar categoría ${cat.nombre}`}
+                        title="Eliminar categoría"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </motion.button>
+                    </div>
+                  </>
+                )}
+              </motion.div>
+            ))}
+          </AnimatePresence>
         )}
       </div>
-    </div>
+    </motion.div>
   )
 
   // Sub-bloque reutilizable de Productos
   const productsCardContent = (
-    <div className="bg-white rounded-3xl border border-[#E8DECF] p-5 shadow-[0_6px_24px_rgba(28,25,23,0.03)] flex flex-col gap-4 h-full">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: EASE_OUT }}
+      className={`${GLASS_CARD} rounded-3xl p-5 flex flex-col gap-4 h-full`}
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-2xl bg-[#FAF7EC] border border-[#E8D99E] flex items-center justify-center text-[#A18417]">
+          <motion.div
+            whileHover={{ rotate: 6, scale: 1.06 }}
+            transition={SPRING_SOFT}
+            className="w-9 h-9 rounded-2xl bg-[#FAF7EC]/85 backdrop-blur-md border border-[#E8D99E] flex items-center justify-center text-[#A18417]"
+          >
             <Package className="w-4 h-4" />
-          </div>
+          </motion.div>
           <div>
             <h2 className="font-serif font-bold text-lg text-[#1C1917] leading-tight">
               Catálogo de Productos
@@ -727,7 +779,7 @@ export function AdminDashboard({
                 onChange={(e) => setAdminSearch(e.target.value)}
                 placeholder="Buscar por nombre..."
                 aria-label="Buscar producto por nombre"
-                className="w-full sm:w-48 pl-8 pr-7 py-2 text-xs bg-[#FAF7F0] border border-[#E8DECF] rounded-full text-[#1C1917] placeholder:text-[#78716C] focus:outline-none focus:border-[#A18417] focus:bg-white transition"
+                className="w-full sm:w-48 pl-8 pr-7 py-2 text-xs bg-white/70 backdrop-blur-md border border-[#E8DECF] rounded-full text-[#1C1917] placeholder:text-[#78716C] focus:outline-none focus:border-[#A18417] focus:bg-white transition"
               />
               {adminSearch && (
                 <button
@@ -745,7 +797,7 @@ export function AdminDashboard({
               value={adminCategoryFilter}
               onChange={(e) => setAdminCategoryFilter(e.target.value)}
               aria-label="Filtrar productos por categoría"
-              className="px-3 py-2 text-xs font-medium bg-[#FAF7F0] border border-[#E8DECF] rounded-full text-[#1C1917] hover:border-[#DDC385] focus:outline-none focus:border-[#A18417] cursor-pointer"
+              className="px-3 py-2 text-xs font-medium bg-white/70 backdrop-blur-md border border-[#E8DECF] rounded-full text-[#1C1917] hover:border-[#DDC385] focus:outline-none focus:border-[#A18417] cursor-pointer"
             >
               <option value="all">Todas las categorías</option>
               {initialCategories.map((cat) => (
@@ -760,7 +812,11 @@ export function AdminDashboard({
 
       {/* Listado */}
       {initialProducts.length === 0 ? (
-        <div className="p-10 rounded-2xl border border-dashed border-[#E8DECF] bg-[#FAF7F0]/60 text-center text-[#57534E] space-y-2">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className={`p-10 rounded-2xl border-dashed ${GLASS_SUBCARD} text-center text-[#57534E] space-y-2`}
+        >
           <Package className="w-9 h-9 mx-auto text-[#C4B59D]" />
           <p className="text-sm font-semibold text-[#1C1917]">
             No hay productos cargados todavía
@@ -768,14 +824,20 @@ export function AdminDashboard({
           <p className="text-xs">
             Usá el botón &ldquo;Nuevo Producto&rdquo; para comenzar a cargar el catálogo.
           </p>
-        </div>
+        </motion.div>
       ) : filteredAdminProducts.length === 0 ? (
-        <div className="p-10 rounded-2xl border border-dashed border-[#E8DECF] bg-[#FAF7F0]/60 text-center text-[#57534E] space-y-2.5">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className={`p-10 rounded-2xl border-dashed ${GLASS_SUBCARD} text-center text-[#57534E] space-y-2.5`}
+        >
           <p className="text-sm font-semibold text-[#1C1917]">
             No hay productos que coincidan con los filtros
           </p>
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
             onClick={() => {
               setAdminSearch('')
               setAdminCategoryFilter('all')
@@ -783,110 +845,138 @@ export function AdminDashboard({
             className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#1C1917] text-[#FAF7F0] text-xs font-medium hover:bg-[#292524] transition cursor-pointer"
           >
             Limpiar filtros
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
       ) : (
-        <div className="divide-y divide-[#E8DECF]/70">
-          {filteredAdminProducts.map((product) => {
-            const cover = product.media[0]
-            return (
-              <div
-                key={product.id}
-                className="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="relative w-14 h-14 rounded-2xl bg-[#F5EFE6] overflow-hidden shrink-0 border border-[#E8DECF] flex items-center justify-center">
-                    {cover ? (
-                      cover.tipo === 'VIDEO' ? (
-                        <video
-                          src={cover.url}
-                          muted
-                          playsInline
-                          className="w-full h-full object-cover"
-                        />
+        <div className="divide-y divide-[#E8DECF]/60">
+          <AnimatePresence initial={false}>
+            {filteredAdminProducts.map((product, index) => {
+              const cover = product.media[0]
+              return (
+                <motion.div
+                  key={product.id}
+                  layout
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: Math.min(index * 0.03, 0.24),
+                    ease: EASE_OUT,
+                  }}
+                  whileHover={{ x: 3 }}
+                  className="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 rounded-2xl px-2 -mx-2 hover:bg-white/45 transition-colors"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="relative w-14 h-14 rounded-2xl bg-[#F5EFE6]/80 backdrop-blur-sm overflow-hidden shrink-0 border border-[#E8DECF] flex items-center justify-center shadow-2xs">
+                      {cover ? (
+                        cover.tipo === 'VIDEO' ? (
+                          <video
+                            src={cover.url}
+                            muted
+                            playsInline
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <img
+                            src={cover.url}
+                            alt={cover.alt_text || product.nombre}
+                            className="w-full h-full object-cover"
+                          />
+                        )
                       ) : (
-                        <img
-                          src={cover.url}
-                          alt={cover.alt_text || product.nombre}
-                          className="w-full h-full object-cover"
-                        />
-                      )
-                    ) : (
-                      <ImageIcon className="w-5 h-5 text-[#A8A29E]" />
-                    )}
-                  </div>
-
-                  <div className="min-w-0 space-y-1">
-                    <h3 className="font-semibold text-[#1C1917] text-sm truncate">
-                      {product.nombre}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#F5EFE6] text-[#5A6347] font-semibold border border-[#E8DECF]">
-                        {product.categorias?.nombre || 'Sin categoría'}
-                      </span>
-                      <span className="text-[#78716C] tabular-nums">
-                        • {product.media.length}{' '}
-                        {product.media.length === 1 ? 'archivo' : 'archivos'}
-                      </span>
-                      {product.mostrar_en_espiral && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC] text-[#846C12] border border-[#E8D99E] font-medium">
-                          Espiral
-                        </span>
-                      )}
-                      {product.mostrar_en_galeria && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC] text-[#846C12] border border-[#E8D99E] font-medium">
-                          Galería
-                        </span>
-                      )}
-                      {product.mostrar_en_seccion && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC] text-[#846C12] border border-[#E8D99E] font-medium">
-                          Sección
-                        </span>
+                        <ImageIcon className="w-5 h-5 text-[#A8A29E]" />
                       )}
                     </div>
-                  </div>
-                </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => openEditProductModal(product)}
-                    disabled={isPending}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E8DECF] bg-[#FAF7F0] text-[#1C1917] hover:border-[#DDC385] hover:bg-[#F5EFE6] text-xs font-medium transition cursor-pointer"
-                  >
-                    <Pencil className="w-3.5 h-3.5 text-[#A18417]" />
-                    Editar
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteProduct(product)}
-                    disabled={isPending}
-                    className="p-2 text-[#78716C] hover:text-red-700 rounded-full transition hover:bg-red-50 cursor-pointer"
-                    aria-label={`Eliminar producto ${product.nombre}`}
-                    title="Eliminar producto y archivos"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            )
-          })}
+                    <div className="min-w-0 space-y-1">
+                      <h3 className="font-semibold text-[#1C1917] text-sm truncate">
+                        {product.nombre}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#F5EFE6]/80 backdrop-blur-sm text-[#5A6347] font-semibold border border-[#E8DECF]">
+                          {product.categorias?.nombre || 'Sin categoría'}
+                        </span>
+                        <span className="text-[#78716C] tabular-nums">
+                          • {product.media.length}{' '}
+                          {product.media.length === 1 ? 'archivo' : 'archivos'}
+                        </span>
+                        {product.mostrar_en_espiral && (
+                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#846C12] border border-[#E8D99E] font-medium">
+                            Espiral
+                          </span>
+                        )}
+                        {product.mostrar_en_galeria && (
+                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#846C12] border border-[#E8D99E] font-medium">
+                            Galería
+                          </span>
+                        )}
+                        {product.mostrar_en_seccion && (
+                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#846C12] border border-[#E8D99E] font-medium">
+                            Sección
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.95 }}
+                      transition={SPRING_SOFT}
+                      onClick={() => openEditProductModal(product)}
+                      disabled={isPending}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E8DECF] bg-white/75 backdrop-blur-sm text-[#1C1917] hover:border-[#DDC385] hover:bg-white text-xs font-medium transition cursor-pointer shadow-2xs"
+                    >
+                      <Pencil className="w-3.5 h-3.5 text-[#A18417]" />
+                      Editar
+                    </motion.button>
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.08 }}
+                      whileTap={{ scale: 0.92 }}
+                      transition={SPRING_SOFT}
+                      onClick={() => handleDeleteProduct(product)}
+                      disabled={isPending}
+                      className="p-2 text-[#78716C] hover:text-red-700 rounded-full transition hover:bg-red-50/80 cursor-pointer"
+                      aria-label={`Eliminar producto ${product.nombre}`}
+                      title="Eliminar producto y archivos"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </motion.button>
+                  </div>
+                </motion.div>
+              )
+            })}
+          </AnimatePresence>
         </div>
       )}
-    </div>
+    </motion.div>
   )
 
   return (
-    <div className="min-h-screen bg-[#F6F3EC] p-3 sm:p-5 lg:p-6">
+    <MotionConfig reducedMotion="user">
+    <div className="min-h-screen bg-transparent p-3 sm:p-5 lg:p-6">
       <div className="max-w-[1440px] mx-auto flex flex-col lg:flex-row gap-5">
         {/* =================================================================
             SIDEBAR BENTO (Desktop)
            ================================================================= */}
-        <aside className="hidden lg:flex w-64 shrink-0 flex-col justify-between bg-white rounded-3xl border border-[#E8DECF] p-5 shadow-[0_6px_24px_rgba(28,25,23,0.03)] sticky top-6 h-[calc(100vh-3rem)]">
+        <motion.aside
+          initial={{ opacity: 0, x: -18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.45, ease: EASE_OUT }}
+          className={`hidden lg:flex w-64 shrink-0 flex-col justify-between ${GLASS_CARD} rounded-3xl p-5 sticky top-6 h-[calc(100vh-3rem)]`}
+        >
           <div className="space-y-6">
             {/* Marca */}
             <Link href="/admin" className="flex items-center gap-3 px-1 group">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#DDC385] bg-[#F0D79E] shrink-0">
+              <motion.div
+                whileHover={{ scale: 1.06, rotate: -3 }}
+                transition={SPRING_SOFT}
+                className="relative w-10 h-10 rounded-full overflow-hidden border border-[#DDC385] bg-[#F0D79E] shrink-0 shadow-sm"
+              >
                 <Image
                   src="/logo.jpg"
                   alt="SicaEstudio"
@@ -894,12 +984,12 @@ export function AdminDashboard({
                   sizes="40px"
                   className="object-cover"
                 />
-              </div>
+              </motion.div>
               <div>
                 <p className="font-serif font-bold text-base text-[#1C1917] leading-none">
                   SicaEstudio
                 </p>
-                <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF7EC] text-[#846C12] border border-[#E8D99E]">
+                <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 backdrop-blur-sm text-[#846C12] border border-[#E8D99E]">
                   Admin
                 </span>
               </div>
@@ -917,7 +1007,7 @@ export function AdminDashboard({
                 }}
                 placeholder="Buscar producto..."
                 aria-label="Búsqueda rápida de productos"
-                className="w-full pl-8 pr-3 py-2 text-xs bg-[#FAF7F0] border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C] focus:outline-none focus:border-[#A18417]"
+                className="w-full pl-8 pr-3 py-2 text-xs bg-white/60 backdrop-blur-md border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C] focus:outline-none focus:border-[#A18417] focus:bg-white/90 transition"
               />
             </div>
 
@@ -927,30 +1017,39 @@ export function AdminDashboard({
                 const Icon = item.icon
                 const isActive = activeView === item.id
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
                     type="button"
+                    whileHover={{ x: 2 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => setActiveView(item.id)}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition cursor-pointer ${
+                    className={`relative w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#F5EFE6] text-[#1C1917] border border-[#DDC385]/70 shadow-2xs'
-                        : 'text-[#57534E] hover:text-[#1C1917] hover:bg-[#FAF7F0] border border-transparent'
+                        ? 'text-[#1C1917]'
+                        : 'text-[#57534E] hover:text-[#1C1917] hover:bg-white/45'
                     }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="admin-nav-pill"
+                        transition={SPRING_SOFT}
+                        className="absolute inset-0 rounded-2xl bg-[#F5EFE6]/85 backdrop-blur-md border border-[#DDC385]/80 shadow-2xs -z-0"
+                      />
+                    )}
                     <Icon
-                      className={`w-4 h-4 ${
+                      className={`relative z-10 w-4 h-4 ${
                         isActive ? 'text-[#A18417]' : 'text-[#78716C]'
                       }`}
                     />
-                    <span>{item.label}</span>
-                  </button>
+                    <span className="relative z-10">{item.label}</span>
+                  </motion.button>
                 )
               })}
 
               <Link
                 href="/"
                 target="_blank"
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-[#57534E] hover:text-[#1C1917] hover:bg-[#FAF7F0] transition"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-[#57534E] hover:text-[#1C1917] hover:bg-white/45 transition"
               >
                 <span className="flex items-center gap-3">
                   <ExternalLink className="w-4 h-4 text-[#5A6347]" />
@@ -961,12 +1060,15 @@ export function AdminDashboard({
           </div>
 
           {/* Footer de sesión */}
-          <div className="pt-4 border-t border-[#E8DECF]/80">
-            <button
+          <div className="pt-4 border-t border-[#E8DECF]/70">
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              transition={SPRING_SOFT}
               onClick={handleSignOut}
               disabled={signingOut}
-              className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#FAF7F0] hover:bg-[#F5EFE6] border border-[#E8DECF] text-[#1C1917] text-xs font-medium transition disabled:opacity-50 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/60 hover:bg-white/85 backdrop-blur-md border border-[#E8DECF] text-[#1C1917] text-xs font-medium transition disabled:opacity-50 cursor-pointer"
             >
               {signingOut ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -974,16 +1076,21 @@ export function AdminDashboard({
                 <LogOut className="w-3.5 h-3.5 text-[#8C533E]" />
               )}
               <span>Cerrar sesión</span>
-            </button>
+            </motion.button>
           </div>
-        </aside>
+        </motion.aside>
 
         {/* =================================================================
             ÁREA PRINCIPAL BENTO
            ================================================================= */}
         <main className="flex-1 min-w-0 space-y-5">
           {/* Header mobile (< lg) */}
-          <div className="lg:hidden bg-white rounded-3xl border border-[#E8DECF] p-4 shadow-2xs space-y-3">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EASE_OUT }}
+            className={`lg:hidden ${GLASS_CARD} rounded-3xl p-4 space-y-3`}
+          >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#DDC385] bg-[#F0D79E] shrink-0">
@@ -1004,43 +1111,57 @@ export function AdminDashboard({
                 <Link
                   href="/"
                   target="_blank"
-                  className="p-2 rounded-full bg-[#FAF7F0] border border-[#E8DECF] text-[#57534E]"
+                  className="p-2 rounded-full bg-white/65 backdrop-blur-md border border-[#E8DECF] text-[#57534E]"
                   aria-label="Ver web pública"
                 >
                   <ExternalLink className="w-4 h-4" />
                 </Link>
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.92 }}
                   onClick={handleSignOut}
                   disabled={signingOut}
-                  className="p-2 rounded-full bg-[#FAF7F0] border border-[#E8DECF] text-[#8C533E]"
+                  className="p-2 rounded-full bg-white/65 backdrop-blur-md border border-[#E8DECF] text-[#8C533E]"
                   aria-label="Cerrar sesión"
                 >
                   <LogOut className="w-4 h-4" />
-                </button>
+                </motion.button>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-[#FAF7F0] p-1 rounded-full border border-[#E8DECF]">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveView(item.id)}
-                  className={`flex-1 py-1.5 px-3 rounded-full text-xs font-medium transition ${
-                    activeView === item.id
-                      ? 'bg-[#1C1917] text-[#FAF7F0]'
-                      : 'text-[#57534E]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <div className="flex items-center gap-1.5 bg-white/55 backdrop-blur-md p-1 rounded-full border border-[#E8DECF]">
+              {navItems.map((item) => {
+                const isActive = activeView === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveView(item.id)}
+                    className={`relative flex-1 py-1.5 px-3 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                      isActive ? 'text-[#FAF7F0]' : 'text-[#57534E]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="admin-mobile-nav-pill"
+                        transition={SPRING_SOFT}
+                        className="absolute inset-0 rounded-full bg-[#1C1917]"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </button>
+                )
+              })}
             </div>
-          </div>
+          </motion.div>
 
           {/* Encabezado principal + Acción primaria */}
-          <div className="bg-white rounded-3xl border border-[#E8DECF] px-6 py-5 shadow-[0_6px_24px_rgba(28,25,23,0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: EASE_OUT }}
+            className={`${GLASS_CARD} rounded-3xl px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
+          >
             <div>
               <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] tracking-tight">
                 Panel de Administración
@@ -1050,49 +1171,64 @@ export function AdminDashboard({
               </p>
             </div>
 
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={SPRING_SOFT}
               onClick={openCreateProductModal}
               disabled={initialCategories.length === 0}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F0] font-medium text-sm transition shadow-sm hover:shadow-md active:scale-[0.98] disabled:opacity-50 cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F0] font-medium text-sm transition shadow-md hover:shadow-lg disabled:opacity-50 cursor-pointer shrink-0"
             >
               <Plus className="w-4 h-4 text-[#DDC385]" />
               <span>Nuevo Producto</span>
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
 
           {/* Feedback Banner */}
-          {feedback && (
-            <div
-              className={`flex items-start gap-2.5 p-4 rounded-2xl border text-sm ${
-                feedback.type === 'success'
-                  ? 'bg-[#FAF7EC] border-[#DDC385] text-[#1C1917]'
-                  : 'bg-red-50 border-red-200 text-red-800'
-              }`}
-            >
-              {feedback.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#5A6347]" />
-              ) : (
-                <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-              )}
-              <span className="flex-1">{feedback.message}</span>
-              <button
-                type="button"
-                onClick={() => setFeedback(null)}
-                className="text-current/60 hover:text-current cursor-pointer"
-                aria-label="Cerrar notificación"
+          <AnimatePresence>
+            {feedback && (
+              <motion.div
+                initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                transition={{ duration: 0.25, ease: EASE_OUT }}
+                className={`flex items-start gap-2.5 p-4 rounded-2xl border backdrop-blur-xl text-sm shadow-sm ${
+                  feedback.type === 'success'
+                    ? 'bg-[#FAF7EC]/85 border-[#DDC385] text-[#1C1917]'
+                    : 'bg-red-50/85 border-red-200 text-red-800'
+                }`}
               >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+                {feedback.type === 'success' ? (
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#5A6347]" />
+                ) : (
+                  <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                )}
+                <span className="flex-1">{feedback.message}</span>
+                <button
+                  type="button"
+                  onClick={() => setFeedback(null)}
+                  className="text-current/60 hover:text-current cursor-pointer"
+                  aria-label="Cerrar notificación"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Fila Bento de Resumen (4 módulos compactos) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white rounded-3xl border border-[#E8DECF] p-5 shadow-[0_6px_24px_rgba(28,25,23,0.03)] space-y-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.04, ease: EASE_OUT }}
+              whileHover={{ y: -3, scale: 1.01 }}
+              className={`${GLASS_CARD} rounded-3xl p-5 space-y-2 transition-shadow hover:shadow-[0_14px_38px_rgba(28,25,23,0.09)]`}
+            >
               <div className="flex items-center justify-between text-xs font-medium text-[#57534E]">
                 <span>Productos</span>
-                <span className="w-7 h-7 rounded-xl bg-[#FAF7EC] text-[#A18417] flex items-center justify-center">
+                <span className="w-7 h-7 rounded-xl bg-[#FAF7EC]/85 border border-[#E8D99E]/70 text-[#A18417] flex items-center justify-center">
                   <Package className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -1100,12 +1236,18 @@ export function AdminDashboard({
                 {initialProducts.length}
               </p>
               <p className="text-[11px] text-[#57534E]">Publicados en catálogo</p>
-            </div>
+            </motion.div>
 
-            <div className="bg-white rounded-3xl border border-[#E8DECF] p-5 shadow-[0_6px_24px_rgba(28,25,23,0.03)] space-y-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.09, ease: EASE_OUT }}
+              whileHover={{ y: -3, scale: 1.01 }}
+              className={`${GLASS_CARD} rounded-3xl p-5 space-y-2 transition-shadow hover:shadow-[0_14px_38px_rgba(28,25,23,0.09)]`}
+            >
               <div className="flex items-center justify-between text-xs font-medium text-[#57534E]">
                 <span>Categorías</span>
-                <span className="w-7 h-7 rounded-xl bg-[#F5EFE6] text-[#5A6347] flex items-center justify-center">
+                <span className="w-7 h-7 rounded-xl bg-[#F5EFE6]/85 border border-[#E8DECF] text-[#5A6347] flex items-center justify-center">
                   <FolderOpen className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -1113,12 +1255,18 @@ export function AdminDashboard({
                 {initialCategories.length}
               </p>
               <p className="text-[11px] text-[#57534E]">Secciones activas</p>
-            </div>
+            </motion.div>
 
-            <div className="bg-white rounded-3xl border border-[#E8DECF] p-5 shadow-[0_6px_24px_rgba(28,25,23,0.03)] space-y-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.14, ease: EASE_OUT }}
+              whileHover={{ y: -3, scale: 1.01 }}
+              className={`${GLASS_CARD} rounded-3xl p-5 space-y-2 transition-shadow hover:shadow-[0_14px_38px_rgba(28,25,23,0.09)]`}
+            >
               <div className="flex items-center justify-between text-xs font-medium text-[#57534E]">
                 <span>Multimedia</span>
-                <span className="w-7 h-7 rounded-xl bg-[#F5EFE6] text-[#5A6347] flex items-center justify-center">
+                <span className="w-7 h-7 rounded-xl bg-[#F5EFE6]/85 border border-[#E8DECF] text-[#5A6347] flex items-center justify-center">
                   <Layers className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -1128,12 +1276,18 @@ export function AdminDashboard({
               <p className="text-[11px] text-[#57534E] tabular-nums">
                 {totalImagesCount} fotos · {totalVideosCount} videos
               </p>
-            </div>
+            </motion.div>
 
-            <div className="bg-white rounded-3xl border border-[#E8DECF] p-5 shadow-[0_6px_24px_rgba(28,25,23,0.03)] space-y-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.19, ease: EASE_OUT }}
+              whileHover={{ y: -3, scale: 1.01 }}
+              className={`${GLASS_CARD} rounded-3xl p-5 space-y-2 transition-shadow hover:shadow-[0_14px_38px_rgba(28,25,23,0.09)]`}
+            >
               <div className="flex items-center justify-between text-xs font-medium text-[#57534E]">
                 <span>Destacados</span>
-                <span className="w-7 h-7 rounded-xl bg-[#FAF7EC] text-[#A18417] flex items-center justify-center">
+                <span className="w-7 h-7 rounded-xl bg-[#FAF7EC]/85 border border-[#E8D99E]/70 text-[#A18417] flex items-center justify-center">
                   <Sparkles className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -1141,20 +1295,49 @@ export function AdminDashboard({
                 {featuredCount}
               </p>
               <p className="text-[11px] text-[#57534E]">En Espiral / Galería / Inicio</p>
-            </div>
+            </motion.div>
           </div>
 
           {/* Grilla Bento Principal */}
-          {activeView === 'general' && (
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-              <div className="xl:col-span-8">{productsCardContent}</div>
-              <div className="xl:col-span-4">{categoriesCardContent}</div>
-            </div>
-          )}
+          <AnimatePresence mode="wait">
+            {activeView === 'general' && (
+              <motion.div
+                key="view-general"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: EASE_OUT }}
+                className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start"
+              >
+                <div className="xl:col-span-8">{productsCardContent}</div>
+                <div className="xl:col-span-4">{categoriesCardContent}</div>
+              </motion.div>
+            )}
 
-          {activeView === 'productos' && <div>{productsCardContent}</div>}
+            {activeView === 'productos' && (
+              <motion.div
+                key="view-productos"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: EASE_OUT }}
+              >
+                {productsCardContent}
+              </motion.div>
+            )}
 
-          {activeView === 'categorias' && <div>{categoriesCardContent}</div>}
+            {activeView === 'categorias' && (
+              <motion.div
+                key="view-categorias"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: EASE_OUT }}
+              >
+                {categoriesCardContent}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </main>
       </div>
 
@@ -1192,9 +1375,9 @@ export function AdminDashboard({
             void closeProductModalWithCleanup()
           }
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] rounded-3xl border border-[#E8DECF] bg-white p-0 text-[#1C1917] shadow-2xl open:flex open:flex-col overflow-hidden"
+        className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] rounded-3xl border border-white/80 ring-1 ring-[#E8DECF]/80 bg-white/85 backdrop-blur-2xl p-0 text-[#1C1917] shadow-[0_24px_80px_rgba(28,25,23,0.18)] backdrop:bg-[#1C1917]/35 backdrop:backdrop-blur-md open:flex open:flex-col overflow-hidden"
       >
-        <div className="sticky top-0 z-10 bg-white border-b border-[#E8DECF] px-6 py-4 flex items-center justify-between shrink-0">
+        <div className="sticky top-0 z-10 bg-white/75 backdrop-blur-xl border-b border-[#E8DECF]/80 px-6 py-4 flex items-center justify-between shrink-0">
           <h1
             id="product-modal-title"
             className="font-serif font-bold text-xl text-[#1C1917]"
@@ -1272,61 +1455,76 @@ export function AdminDashboard({
           </div>
 
           {/* Opciones específicas según categoría */}
-          {isWineCategory && (
-            <div className="p-4 rounded-2xl border border-[#E8DECF] bg-[#FAF7F0] space-y-3">
-              <p className="text-xs font-semibold text-[#1C1917]">
-                Opciones de visualización para Etiquetas de Vinos
-              </p>
-              <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={mostrarEnEspiral}
-                  onChange={(e) => setMostrarEnEspiral(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-[#DDC385] accent-[#A18417]"
-                />
-                <span className="text-xs text-[#1C1917] leading-snug">
-                  <strong className="font-semibold">Mostrar en el espiral</strong>
-                  <span className="block text-[11px] text-[#57534E]">
-                    Suma la primera foto al espiral 3D del Hero en la página de inicio.
-                  </span>
-                </span>
-              </label>
-
-              <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={mostrarEnGaleria}
-                  onChange={(e) => setMostrarEnGaleria(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-[#DDC385] accent-[#A18417]"
-                />
-                <span className="text-xs text-[#1C1917] leading-snug">
-                  <strong className="font-semibold">Mostrar en galería</strong>
-                  <span className="block text-[11px] text-[#57534E]">
-                    Muestra la primera imagen junto con su nombre y descripción en la galería de Etiquetas de Vinos.
-                  </span>
-                </span>
-              </label>
-            </div>
-          )}
-
-          {isAlbumCategory && (
-            <div className="space-y-4">
-              <div className="p-4 rounded-2xl border border-[#E8DECF] bg-[#FAF7F0]">
+          <AnimatePresence initial={false}>
+            {isWineCategory && (
+              <motion.div
+                key="wine-options"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: EASE_OUT }}
+                className={`p-4 rounded-2xl ${GLASS_SUBCARD} space-y-3`}
+              >
+                <p className="text-xs font-semibold text-[#1C1917]">
+                  Opciones de visualización para Etiquetas de Vinos
+                </p>
                 <label className="flex items-start gap-2.5 cursor-pointer select-none">
                   <input
                     type="checkbox"
-                    checked={mostrarEnSeccion}
-                    onChange={(e) => setMostrarEnSeccion(e.target.checked)}
+                    checked={mostrarEnEspiral}
+                    onChange={(e) => setMostrarEnEspiral(e.target.checked)}
                     className="mt-0.5 h-4 w-4 rounded border-[#DDC385] accent-[#A18417]"
                   />
                   <span className="text-xs text-[#1C1917] leading-snug">
-                    <strong className="font-semibold">Mostrar en sección</strong>
+                    <strong className="font-semibold">Mostrar en el espiral</strong>
                     <span className="block text-[11px] text-[#57534E]">
-                      Muestra el video presentación al inicio de la sección Álbumes Personalizados.
+                      Suma la primera foto al espiral 3D del Hero en la página de inicio.
                     </span>
                   </span>
                 </label>
-              </div>
+
+                <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={mostrarEnGaleria}
+                    onChange={(e) => setMostrarEnGaleria(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 rounded border-[#DDC385] accent-[#A18417]"
+                  />
+                  <span className="text-xs text-[#1C1917] leading-snug">
+                    <strong className="font-semibold">Mostrar en galería</strong>
+                    <span className="block text-[11px] text-[#57534E]">
+                      Muestra la primera imagen junto con su nombre y descripción en la galería de Etiquetas de Vinos.
+                    </span>
+                  </span>
+                </label>
+              </motion.div>
+            )}
+
+            {isAlbumCategory && (
+              <motion.div
+                key="album-options"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: EASE_OUT }}
+                className="space-y-4"
+              >
+                <div className={`p-4 rounded-2xl ${GLASS_SUBCARD}`}>
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={mostrarEnSeccion}
+                      onChange={(e) => setMostrarEnSeccion(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 rounded border-[#DDC385] accent-[#A18417]"
+                    />
+                    <span className="text-xs text-[#1C1917] leading-snug">
+                      <strong className="font-semibold">Mostrar en sección</strong>
+                      <span className="block text-[11px] text-[#57534E]">
+                        Muestra el video presentación al inicio de la sección Álbumes Personalizados.
+                      </span>
+                    </span>
+                  </label>
+                </div>
 
               {/* Input 1: Video Presentación */}
               <div className="space-y-2">
@@ -1422,8 +1620,9 @@ export function AdminDashboard({
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           )}
+          </AnimatePresence>
 
           {/* Zona de Subida Directa a Storage (Galería Multimedia) */}
           <div className="space-y-3">
@@ -1630,30 +1829,34 @@ export function AdminDashboard({
             )}
           </div>
 
-          <div className="pt-3 border-t border-[#E8DECF] flex items-center justify-end gap-3">
-            <button
+          <div className="pt-3 border-t border-[#E8DECF]/80 flex items-center justify-end gap-3">
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.96 }}
               onClick={() => void closeProductModalWithCleanup()}
-              className="px-4 py-2.5 rounded-full border border-[#E8DECF] text-sm font-medium text-[#57534E] hover:bg-[#F5EFE6] hover:text-[#1C1917] transition cursor-pointer"
+              className="px-4 py-2.5 rounded-full border border-[#E8DECF] bg-white/60 text-sm font-medium text-[#57534E] hover:bg-white hover:text-[#1C1917] transition cursor-pointer"
             >
               Cancelar
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="submit"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
               disabled={
                 isPending ||
                 activeUploadsCount > 0 ||
                 Boolean(presentationUpload && !presentationUpload.error) ||
                 (mediaDrafts.length === 0 && !(isAlbumCategory && presentationVideo))
               }
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F0] text-sm font-medium transition disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F0] text-sm font-medium transition disabled:opacity-50 cursor-pointer shadow-sm"
             >
               {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
               {editingProduct ? 'Guardar Cambios' : 'Crear Producto'}
-            </button>
+            </motion.button>
           </div>
         </form>
       </dialog>
     </div>
+    </MotionConfig>
   )
 }

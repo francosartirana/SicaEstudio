@@ -235,10 +235,6 @@ export default function InfiniteSpiral({
 
   const cardStyle: CSSProperties = { width: cardWidth, height: cardHeight, borderRadius: cardRadius }
   const imageStyle: CSSProperties = {
-    width: cardWidth,
-    height: cardHeight,
-    maxWidth: 'none',
-    maxHeight: 'none',
     objectFit: imageFit,
     borderRadius: cardRadius,
     filter: `grayscale(${Math.min(1, Math.max(0, grayscale))})`,
