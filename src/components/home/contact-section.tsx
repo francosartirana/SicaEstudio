@@ -234,7 +234,12 @@ export default function ContactSection() {
             )}
           </AnimatePresence>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            toolname="enviar_consulta_sica"
+            tooldescription="Envía una consulta comercial de diseño personalizado (etiquetas de vino, álbumes o papelería) a SicaEstudio."
+            className="space-y-5"
+          >
             {/* Honeypot invisible para bots */}
             <div aria-hidden="true" className="sr-only">
               <label htmlFor="contact-website">Sitio web</label>
@@ -270,6 +275,7 @@ export default function ContactSection() {
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Tu nombre"
+                    toolparamdescription="Nombre de la persona que realiza la consulta (mínimo 2 caracteres)."
                     className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAF7F0]/80 border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/80 focus:outline-none focus:border-[#A18417] focus:bg-white transition"
                   />
                 </div>
@@ -295,6 +301,7 @@ export default function ContactSection() {
                     value={apellido}
                     onChange={(e) => setApellido(e.target.value)}
                     placeholder="Tu apellido"
+                    toolparamdescription="Apellido de la persona que realiza la consulta (mínimo 2 caracteres)."
                     className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAF7F0]/80 border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/80 focus:outline-none focus:border-[#A18417] focus:bg-white transition"
                   />
                 </div>
@@ -322,6 +329,7 @@ export default function ContactSection() {
                     value={telefono}
                     onChange={(e) => setTelefono(e.target.value)}
                     placeholder="+54 9 ..."
+                    toolparamdescription="Número de teléfono o WhatsApp de contacto."
                     className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAF7F0]/80 border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/80 focus:outline-none focus:border-[#A18417] focus:bg-white transition"
                   />
                 </div>
@@ -346,6 +354,7 @@ export default function ContactSection() {
                     value={correo}
                     onChange={(e) => setCorreo(e.target.value)}
                     placeholder="tu@correo.com"
+                    toolparamdescription="Correo electrónico válido para responder la consulta."
                     className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAF7F0]/80 border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/80 focus:outline-none focus:border-[#A18417] focus:bg-white transition"
                   />
                 </div>
@@ -371,6 +380,7 @@ export default function ContactSection() {
                   value={mensaje}
                   onChange={(e) => setMensaje(e.target.value)}
                   placeholder="Contanos qué tipo de diseño buscás (etiquetas de vino, álbum personalizado, papelería...), cantidades estimadas o fecha ideal."
+                  toolparamdescription="Detalle del proyecto, tipo de producto, cantidades estimadas o fecha deseada (mínimo 10 caracteres)."
                   className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAF7F0]/80 border border-[#E8DECF] rounded-xl text-[#1C1917] placeholder:text-[#78716C]/80 focus:outline-none focus:border-[#A18417] focus:bg-white transition resize-y"
                 />
               </div>

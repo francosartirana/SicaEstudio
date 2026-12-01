@@ -49,6 +49,14 @@ const securityHeaders = [
   },
 ]
 
+const agentLinkHeader = [
+  '</.well-known/api-catalog>; rel="api-catalog"',
+  '</docs/api>; rel="service-doc"',
+  '</.well-known/openapi.json>; rel="service-desc"',
+  '</.well-known/ai-catalog.json>; rel="describedby"',
+  '</sitemap.xml>; rel="sitemap"',
+].join(', ')
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
@@ -59,6 +67,15 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value: agentLinkHeader,
+          },
+        ],
       },
     ]
   },
