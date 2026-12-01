@@ -156,7 +156,30 @@ const measure = (object: THREE.Object3D): Bounds => {
   return bounds;
 };
 
-const GltfModel = ({ url, children, onEnhance }: ModelProps) => {
+const GltfModelWithTexture = ({
+  url,
+  textureUrl,
+  children,
+  onEnhance,
+}: ModelProps & { textureUrl: string }) => {
+  const { scene } = useGLTF(url, true, true);
+  const texture = useTexture(textureUrl);
+  const object = useMemo(() => {
+    const clone = scene.clone(true);
+    if (texture) {
+      texture.flipY = false;
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.ClampToEdgeWrapping;
+      texture.needsUpdate = true;
+    }
+    if (onEnhance) onEnhance(clone, texture);
+    return clone;
+  }, [scene, texture, onEnhance]);
+  return children(object);
+};
+
+const GltfModelWithoutTexture = ({ url, children, onEnhance }: ModelProps) => {
   const { scene } = useGLTF(url, true, true);
   const object = useMemo(() => {
     const clone = scene.clone(true);
@@ -164,6 +187,13 @@ const GltfModel = ({ url, children, onEnhance }: ModelProps) => {
     return clone;
   }, [scene, onEnhance]);
   return children(object);
+};
+
+const GltfModel = (props: ModelProps) => {
+  if (props.textureUrl) {
+    return <GltfModelWithTexture {...props} textureUrl={props.textureUrl} />;
+  }
+  return <GltfModelWithoutTexture {...props} />;
 };
 
 const FbxModel = ({ url, children, onEnhance }: ModelProps) => {
@@ -219,7 +249,7 @@ const Model = ({ url, textureUrl, children, onEnhance }: ModelProps) => {
   const extension = (url.split('?')[0].split('.').pop() ?? '').toLowerCase();
   if (extension === 'fbx') return <FbxModel url={url} onEnhance={onEnhance}>{children}</FbxModel>;
   if (extension === 'obj') return <ObjModel url={url} textureUrl={textureUrl} onEnhance={onEnhance}>{children}</ObjModel>;
-  return <GltfModel url={url} onEnhance={onEnhance}>{children}</GltfModel>;
+  return <GltfModel url={url} textureUrl={textureUrl} onEnhance={onEnhance}>{children}</GltfModel>;
 };
 
 const Exposure = ({ value }: { value: number }) => {

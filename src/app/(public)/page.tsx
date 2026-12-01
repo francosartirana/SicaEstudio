@@ -9,11 +9,11 @@ import { buildWhatsAppLink } from '@/lib/whatsapp'
 export default async function HomePage() {
   // Colección base de botellas (1 a 5) + fotos de etiquetas marcadas con "mostrar_en_espiral"
   const baseBottles = [
-    { src: '/botella1.jpg', alt: 'Diseño personalizado SicaEstudio 1' },
-    { src: '/botella2.jpg', alt: 'Diseño personalizado SicaEstudio 2' },
-    { src: '/botella3.jpg', alt: 'Diseño personalizado SicaEstudio 3' },
-    { src: '/botella4.jpg', alt: 'Diseño personalizado SicaEstudio 4' },
-    { src: '/botella5.jpg', alt: 'Diseño personalizado SicaEstudio 5' },
+    { src: '/botella1.webp', alt: 'Diseño personalizado SicaEstudio 1' },
+    { src: '/botella2.webp', alt: 'Diseño personalizado SicaEstudio 2' },
+    { src: '/botella3.webp', alt: 'Diseño personalizado SicaEstudio 3' },
+    { src: '/botella4.webp', alt: 'Diseño personalizado SicaEstudio 4' },
+    { src: '/botella5.webp', alt: 'Diseño personalizado SicaEstudio 5' },
   ]
   const extraSpiralBottles = await getSpiralWineImages()
   const allSpiralSources = [...baseBottles, ...extraSpiralBottles]

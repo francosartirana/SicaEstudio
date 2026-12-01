@@ -455,10 +455,12 @@ export default function ProjectsCatalog({
                               {m.tipo === 'VIDEO' ? (
                                 <video src={m.url} muted playsInline className="w-full h-full object-cover" />
                               ) : (
-                                <img
+                                <Image
                                   src={m.url}
                                   alt={m.alt_text || selectedProduct.nombre}
-                                  className="w-full h-full object-cover"
+                                  fill
+                                  sizes="48px"
+                                  className="object-cover"
                                 />
                               )}
                             </button>

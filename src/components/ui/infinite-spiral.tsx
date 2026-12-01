@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import Image from 'next/image'
 
 export interface InfiniteSpiralItem {
   id?: string | number
@@ -285,11 +286,13 @@ export default function InfiniteSpiral({
       <div className="absolute inset-0 [transform-style:preserve-3d]" role="list" aria-label="Infinite spiral gallery">
         {normalizedItems.map((item, index) => {
           const content = (
-            <img
+            <Image
               className="absolute inset-0 block h-full w-full select-none rounded-[var(--spiral-radius)]"
               src={item.src}
-              alt={item.alt}
-              loading={index < 6 ? 'eager' : 'lazy'}
+              alt={item.alt || ''}
+              fill
+              sizes="(max-width: 1024px) 150px, 220px"
+              priority={index < 5}
               draggable={false}
               style={imageStyle}
             />

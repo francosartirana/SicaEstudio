@@ -10,6 +10,7 @@ import {
   KeyboardEvent as ReactKeyboardEvent
 } from 'react';
 import gsap from 'gsap';
+import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export type DepthCarouselItem = string | { image: string; alt?: string };
@@ -454,10 +455,13 @@ const DepthCarousel = ({
             aria-hidden={active !== i}
             onClick={() => onCardClick(i)}
           >
-            <img
+            <Image
               className="block h-full w-full select-none object-cover [pointer-events:none] [-webkit-user-drag:none]"
               src={item.image}
               alt={item.alt || ''}
+              fill
+              sizes="(max-width: 640px) 280px, 420px"
+              priority={i === 0}
               draggable={false}
             />
             <span

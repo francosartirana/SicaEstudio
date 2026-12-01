@@ -142,8 +142,11 @@ export default function WineBottleViewer({ showBackLink = true }: WineBottleView
           if (!innerMesh) {
             innerMesh = new THREE.Mesh(mesh.geometry, backMaterial);
             innerMesh.name = 'wine_bottle_interior';
+            innerMesh.position.copy(mesh.position);
+            innerMesh.rotation.copy(mesh.rotation);
+            innerMesh.scale.copy(mesh.scale);
             innerMesh.renderOrder = 0;
-            object.add(innerMesh);
+            (mesh.parent ?? object).add(innerMesh);
           } else {
             innerMesh.material = backMaterial;
             innerMesh.visible = true;
@@ -416,7 +419,7 @@ export default function WineBottleViewer({ showBackLink = true }: WineBottleView
             {/* ModelViewer Component con Key para cambio fluido de diseño y textura */}
             <ModelViewer
               key={`${currentDesign.id}-${resetKey}`}
-              url="/Wine_bottle.obj"
+              url="/Wine_bottle2.glb"
               textureUrl={currentDesign.textureUrl}
               width="100%"
               height="100%"

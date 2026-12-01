@@ -6,7 +6,7 @@ import {
   getShowcaseAlbums,
 } from '@/lib/data/products'
 import type { Metadata } from 'next'
-import WineBottleViewer from '@/components/ui/wine-bottle-viewer'
+import WineBottleViewerLazy from '@/components/ui/wine-bottle-viewer-lazy'
 import WineGalleryCarousel, { type WineBottleItem } from '@/components/ui/wine-gallery-carousel'
 import AlbumsShowcase, { type AlbumEdition } from '@/components/ui/albums-showcase'
 import AlbumsCatalog from '@/components/ui/albums-catalog'
@@ -90,7 +90,7 @@ export default async function CategoryPage({
 
           {/* Contenedor central que encaja en el viewport */}
           <div className="max-w-7xl w-full mx-auto my-auto flex-1 flex flex-col justify-center">
-            <WineBottleViewer />
+            <WineBottleViewerLazy />
           </div>
         </section>
       </div>
