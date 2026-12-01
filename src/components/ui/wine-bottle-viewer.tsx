@@ -229,7 +229,7 @@ export default function WineBottleViewer({ showBackLink = true }: WineBottleView
           className="lg:hidden flex flex-col space-y-1 order-1 min-w-0"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-[#846C12]">
+            <span className="text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-[#a18314]">
               Visualizador 3D
             </span>
             <span className="text-[11px] font-semibold text-[#78716C] tabular-nums select-none">

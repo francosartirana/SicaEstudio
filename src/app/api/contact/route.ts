@@ -250,7 +250,7 @@ export async function POST(request: Request) {
       ].join('\n'),
       html: `
         <div style="font-family: Georgia, serif; background:#FAF7F0; color:#1C1917; padding:32px; border-radius:16px; border:1px solid #E8DECF; max-width:600px; margin:0 auto;">
-          <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#846C12; margin:0 0 8px;">SicaEstudio · Nueva Consulta</p>
+          <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#a18314; margin:0 0 8px;">SicaEstudio · Nueva Consulta</p>
           <h2 style="margin:0 0 20px; font-size:22px; color:#1C1917;">Recibiste un mensaje desde la web</h2>
           <table style="width:100%; border-collapse:collapse; font-family: Arial, sans-serif; font-size:14px; margin-bottom:20px;">
             <tr>
@@ -263,7 +263,7 @@ export async function POST(request: Request) {
             </tr>
             <tr>
               <td style="padding:8px 0; color:#57534E;"><strong>Correo:</strong></td>
-              <td style="padding:8px 0; color:#1C1917;"><a href="mailto:${safeCorreo}" style="color:#846C12;">${safeCorreo}</a></td>
+              <td style="padding:8px 0; color:#1C1917;"><a href="mailto:${safeCorreo}" style="color:#a18314;">${safeCorreo}</a></td>
             </tr>
           </table>
           <div style="background:#FFFFFF; border:1px solid #E8DECF; border-radius:12px; padding:16px; font-family: Arial, sans-serif; font-size:14px; line-height:1.6; color:#1C1917;">

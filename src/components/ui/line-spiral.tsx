@@ -31,7 +31,7 @@ const PALETTES: Record<
     glow: 'rgba(161, 132, 23, 0.35)',
   },
   editorial: {
-    colors: ['#A18417', '#846C12', '#DDC385', '#5A6347', '#C4B59D'],
+    colors: ['#A18417', '#a18314', '#DDC385', '#a18314', '#C4B59D'],
     glow: 'rgba(221, 195, 133, 0.4)',
   },
   warm: {

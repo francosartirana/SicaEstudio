@@ -15,8 +15,8 @@ interface HeroDesktopProps {
 export function HeroDesktopContent({ whatsappUrl }: HeroDesktopProps) {
   return (
     <div className="flex flex-col space-y-8 text-left z-10">
-      <div className="space-y-1">
-        <h1 className="font-serif text-8xl xl:text-9xl font-bold tracking-tight text-[#1C1917] leading-none">
+      <div className="space-y-3">
+        <h1 className="font-sica-logo text-8xl xl:text-9xl font-bold tracking-[0.12em] text-[#a18314] leading-none">
           <FoldText
             text="SICA"
             foldStyle="paper"
@@ -24,7 +24,7 @@ export function HeroDesktopContent({ whatsappUrl }: HeroDesktopProps) {
             duration={0.8}
             stagger={0.06}
             hoverRefold={true}
-            className="font-serif"
+            className="font-sica-logo"
           />
         </h1>
 
@@ -37,7 +37,7 @@ export function HeroDesktopContent({ whatsappUrl }: HeroDesktopProps) {
             duration: 0.8,
             ease: EASE_OUT,
           }}
-          className="font-sans font-light text-3xl xl:text-4xl tracking-[0.35em] uppercase text-[#846C12] pl-1"
+          className="font-sans font-light text-3xl xl:text-4xl tracking-[0.35em] uppercase text-[#a18314] pl-1"
         >
           ESTUDIO
         </motion.p>
@@ -82,7 +82,7 @@ export function HeroDesktopContent({ whatsappUrl }: HeroDesktopProps) {
           className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-[#E8DECF] bg-white/80 backdrop-blur-sm hover:bg-[#F5EFE6] text-[#1C1917] font-medium text-sm transition-all duration-200 shadow-sm"
         >
           <span>Ver Trabajos</span>
-          <ArrowRight className="w-4 h-4 text-[#846C12]" />
+          <ArrowRight className="w-4 h-4 text-[#a18314]" />
         </Link>
       </motion.div>
     </div>
@@ -94,8 +94,8 @@ export function HeroMobileContent() {
     <>
       {/* Bloque Central Centrado: Nombre y Slogan Completo */}
       <div className="flex flex-col items-center justify-center my-auto pt-28 sm:pt-32 pb-16 px-2 z-10 max-w-sm sm:max-w-md mx-auto">
-        <div className="space-y-1 sm:space-y-2">
-          <h1 className="font-serif text-8xl sm:text-9xl font-bold tracking-tight text-[#1C1917] leading-none">
+        <div className="space-y-3 sm:space-y-4">
+          <h1 className="font-sica-logo text-8xl sm:text-9xl font-bold tracking-[0.12em] text-[#a18314] leading-none">
             <FoldText
               text="SICA"
               foldStyle="paper"
@@ -103,7 +103,7 @@ export function HeroMobileContent() {
               duration={0.8}
               stagger={0.06}
               hoverRefold={true}
-              className="font-serif"
+              className="font-sica-logo"
             />
           </h1>
 
@@ -116,7 +116,7 @@ export function HeroMobileContent() {
               duration: 0.8,
               ease: EASE_OUT,
             }}
-            className="font-sans font-light text-3xl sm:text-4xl tracking-[0.38em] uppercase text-[#846C12] pl-1"
+            className="font-sans font-light text-3xl sm:text-4xl tracking-[0.38em] uppercase text-[#a18314] pl-1"
           >
             ESTUDIO
           </motion.p>

@@ -420,7 +420,7 @@ export default function AlbumsShowcase({
                 className="space-y-4 text-left"
               >
                 <div className="space-y-1.5">
-                  <span className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#846C12]">
+                  <span className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#a18314]">
                     Álbumes de Figuritas
                   </span>
                   <h1 className="font-serif text-4xl xl:text-5xl font-bold text-[#1C1917] tracking-tight leading-tight [text-wrap:balance]">

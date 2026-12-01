@@ -17,16 +17,16 @@
   --color-sica-vanilla-deep: #DDC385;
 
   --color-sica-terracotta: #8C533E;
-  --color-sica-olive: #5A6347;
-  --color-sica-olive-dark: #3F4730;
-  --color-sica-olive-soft: #75805E;
-  --color-sica-olive-light: #9AA484;
+  --color-sica-olive: #A18314;
+  --color-sica-olive-dark: #7D650E;
+  --color-sica-olive-soft: #B5992E;
+  --color-sica-olive-light: #DDC385;
   --color-sica-noir: #1C1917;
   --color-sica-muted: #57534E;
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-roboto);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-playfair);
+  --font-serif: var(--font-roboto);
 }
 
 html {
@@ -50,7 +50,11 @@ button, a, [role="button"] {
 }
 
 h1, h2, h3, .font-display {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-roboto), sans-serif;
+}
+
+.font-sica-logo {
+  font-family: var(--font-sceageus), serif;
 }
 
 /* Intro splash overlay - se muestra solo si sica-intro-active está en html */

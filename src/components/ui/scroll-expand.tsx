@@ -407,7 +407,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
                       <div className="relative w-full h-1 bg-[#1C1917]/10 rounded-full overflow-hidden">
                         <div
                           ref={horizProgressRef}
-                          className="absolute left-0 top-0 h-full w-0 bg-gradient-to-r from-[#A18417] via-[#BC9D21] to-[#846C12] rounded-full"
+                          className="absolute left-0 top-0 h-full w-0 bg-gradient-to-r from-[#A18417] via-[#BC9D21] to-[#a18314] rounded-full"
                         />
                       </div>
                     </div>

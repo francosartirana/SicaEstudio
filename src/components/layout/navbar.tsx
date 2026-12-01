@@ -88,7 +88,7 @@ export function Navbar() {
                   href={link.href}
                   className={`relative px-4 py-2 rounded-full text-xs lg:text-sm font-medium transition-all duration-200 select-none active:scale-[0.97] ${
                     isActive
-                      ? 'bg-white text-[#846C12] shadow-sm font-semibold border border-[#E8D99E]/60'
+                      ? 'bg-white text-[#a18314] shadow-sm font-semibold border border-[#E8D99E]/60'
                       : 'text-[#57534E] hover:text-[#1C1917] hover:bg-white/60'
                   }`}
                 >
@@ -134,12 +134,12 @@ export function Navbar() {
                   href={link.href}
                   className={`w-full p-3.5 rounded-2xl flex items-center justify-between text-sm font-medium transition-all duration-150 active:scale-[0.98] ${
                     isActive
-                      ? 'bg-[#FAF7EC] text-[#846C12] font-semibold border border-[#E8D99E]/50'
+                      ? 'bg-[#FAF7EC] text-[#a18314] font-semibold border border-[#E8D99E]/50'
                       : 'text-[#1C1917] hover:bg-[#F5EFE6]/60'
                   }`}
                 >
                   <span>{link.label}</span>
-                  <ChevronRight className={`w-4 h-4 ${isActive ? 'text-[#846C12]' : 'text-[#A8A29E]'}`} />
+                  <ChevronRight className={`w-4 h-4 ${isActive ? 'text-[#a18314]' : 'text-[#A8A29E]'}`} />
                 </Link>
               )
             })}

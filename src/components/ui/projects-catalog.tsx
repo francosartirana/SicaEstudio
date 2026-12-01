@@ -482,7 +482,7 @@ export default function ProjectsCatalog({
 
                       <div className="space-y-3 pr-8">
                         {selectedProduct.categorias?.nombre && (
-                          <span className="inline-block px-3 py-1 rounded-full bg-[#F5EFE6] text-[#5A6347] text-xs font-semibold border border-[#E8DECF]">
+                          <span className="inline-block px-3 py-1 rounded-full bg-[#F5EFE6] text-[#a18314] text-xs font-semibold border border-[#E8DECF]">
                             {selectedProduct.categorias.nombre}
                           </span>
                         )}

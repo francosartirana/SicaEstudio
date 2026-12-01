@@ -225,7 +225,7 @@ export default function ContactSection() {
                 }`}
               >
                 {status.type === 'success' ? (
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#5A6347]" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#a18314]" />
                 ) : (
                   <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                 )}

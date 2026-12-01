@@ -265,7 +265,7 @@ export default function WineGalleryCarousel({ bottles = [] }: WineGalleryCarouse
                 Volver a la Vidriera Principal
               </Link>
 
-              <span className="text-sm font-semibold tracking-widest uppercase text-[#846C12] mb-2 block text-left">
+              <span className="text-sm font-semibold tracking-widest uppercase text-[#a18314] mb-2 block text-left">
                 Colección de Etiquetas de Autor
               </span>
 

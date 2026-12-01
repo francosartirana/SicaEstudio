@@ -37,7 +37,7 @@ export default function NotFound() {
 
         {/* Número 404 y título editorial */}
         <div className="space-y-3">
-          <p className="font-serif text-7xl sm:text-8xl md:text-9xl font-bold tracking-tight text-[#5A6347]/25 leading-none select-none">
+          <p className="font-serif text-7xl sm:text-8xl md:text-9xl font-bold tracking-tight text-[#a18314]/25 leading-none select-none">
             404
           </p>
           <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#1C1917] tracking-tight leading-tight [text-wrap:balance] -mt-3 sm:-mt-4">
@@ -91,7 +91,7 @@ export default function NotFound() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[#5A6347] hover:text-[#1C1917] transition-colors py-1"
+            className="inline-flex items-center gap-1.5 text-[#a18314] hover:text-[#1C1917] transition-colors py-1"
           >
             <MessageCircle className="w-3.5 h-3.5 text-[#A18417]" />
             <span>Consultar por WhatsApp</span>

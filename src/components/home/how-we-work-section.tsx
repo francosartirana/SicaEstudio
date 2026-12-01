@@ -75,7 +75,7 @@ export default function HowWeWorkSection() {
 
   const renderOverlayHeader = (scrollToPanel: (index: number) => void) => (
     <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-22 sm:pt-28 pb-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm min-h-[122px] sm:min-h-[146px]">
-      <span className="text-[#846C12] font-semibold tracking-[0.2em] uppercase text-[11px] sm:text-xs">
+      <span className="text-[#a18314] font-semibold tracking-[0.2em] uppercase text-[11px] sm:text-xs">
         <span className="sm:hidden">Metodología</span>
         <span className="hidden sm:inline">Metodología SicaEstudio</span>
       </span>
@@ -101,7 +101,7 @@ export default function HowWeWorkSection() {
 
         <span className="text-[#57534E] text-xs font-medium tracking-wider uppercase tabular-nums">
           {activePanel === 0 ? (
-            <span className="text-[#846C12] font-semibold">Inicio</span>
+            <span className="text-[#a18314] font-semibold">Inicio</span>
           ) : (
             <>
               <span className="text-[#1C1917] font-bold">Paso 0{activePanel}</span>
@@ -300,7 +300,7 @@ export default function HowWeWorkSection() {
           </div>
 
           <div className="w-full max-w-4xl px-5 sm:px-8 mt-5 sm:mt-7 flex-1 flex flex-col items-center justify-center text-center">
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#846C12] mb-4">
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#a18314] mb-4">
               5 pasos simples
             </span>
 

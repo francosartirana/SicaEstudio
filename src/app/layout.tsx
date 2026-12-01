@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Geist, Geist_Mono, Playfair_Display } from 'next/font/google'
+import { Roboto, Geist_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const roboto = Roboto({
+  weight: ['300', '400', '500', '700'],
+  variable: '--font-roboto',
   subsets: ['latin'],
 })
 
@@ -13,9 +15,10 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
-const playfair = Playfair_Display({
-  variable: '--font-playfair',
-  subsets: ['latin'],
+const sceageus = localFont({
+  src: '../../public/Sceageus.otf',
+  variable: '--font-sceageus',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -39,7 +42,7 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased scroll-smooth`}
+      className={`${roboto.variable} ${geistMono.variable} ${sceageus.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-[#FAF7F0] text-[#1C1917] selection:bg-[#F0D79E] selection:text-[#1C1917]">
         <Script id="sica-intro-init" strategy="beforeInteractive">

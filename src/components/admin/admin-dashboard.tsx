@@ -584,7 +584,7 @@ export function AdminDashboard({
           <motion.div
             whileHover={{ rotate: -6, scale: 1.06 }}
             transition={SPRING_SOFT}
-            className="w-9 h-9 rounded-2xl bg-[#F5EFE6]/80 backdrop-blur-md border border-[#E8DECF] flex items-center justify-center text-[#5A6347]"
+            className="w-9 h-9 rounded-2xl bg-[#F5EFE6]/80 backdrop-blur-md border border-[#E8DECF] flex items-center justify-center text-[#a18314]"
           >
             <FolderOpen className="w-4 h-4" />
           </motion.div>
@@ -894,7 +894,7 @@ export function AdminDashboard({
                         {product.nombre}
                       </h3>
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#F5EFE6]/80 backdrop-blur-sm text-[#5A6347] font-semibold border border-[#E8DECF]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#F5EFE6]/80 backdrop-blur-sm text-[#a18314] font-semibold border border-[#E8DECF]">
                           {product.categorias?.nombre || 'Sin categoría'}
                         </span>
                         <span className="text-[#78716C] tabular-nums">
@@ -902,17 +902,17 @@ export function AdminDashboard({
                           {product.media.length === 1 ? 'archivo' : 'archivos'}
                         </span>
                         {product.mostrar_en_espiral && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#846C12] border border-[#E8D99E] font-medium">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#a18314] border border-[#E8D99E] font-medium">
                             Espiral
                           </span>
                         )}
                         {product.mostrar_en_galeria && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#846C12] border border-[#E8D99E] font-medium">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#a18314] border border-[#E8D99E] font-medium">
                             Galería
                           </span>
                         )}
                         {product.mostrar_en_seccion && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#846C12] border border-[#E8D99E] font-medium">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 text-[#a18314] border border-[#E8D99E] font-medium">
                             Sección
                           </span>
                         )}
@@ -989,7 +989,7 @@ export function AdminDashboard({
                 <p className="font-serif font-bold text-base text-[#1C1917] leading-none">
                   SicaEstudio
                 </p>
-                <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 backdrop-blur-sm text-[#846C12] border border-[#E8D99E]">
+                <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF7EC]/85 backdrop-blur-sm text-[#a18314] border border-[#E8D99E]">
                   Admin
                 </span>
               </div>
@@ -1052,7 +1052,7 @@ export function AdminDashboard({
                 className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-[#57534E] hover:text-[#1C1917] hover:bg-white/45 transition"
               >
                 <span className="flex items-center gap-3">
-                  <ExternalLink className="w-4 h-4 text-[#5A6347]" />
+                  <ExternalLink className="w-4 h-4 text-[#a18314]" />
                   <span>Ver web pública</span>
                 </span>
               </Link>
@@ -1200,7 +1200,7 @@ export function AdminDashboard({
                 }`}
               >
                 {feedback.type === 'success' ? (
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#5A6347]" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#a18314]" />
                 ) : (
                   <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                 )}
@@ -1247,7 +1247,7 @@ export function AdminDashboard({
             >
               <div className="flex items-center justify-between text-xs font-medium text-[#57534E]">
                 <span>Categorías</span>
-                <span className="w-7 h-7 rounded-xl bg-[#F5EFE6]/85 border border-[#E8DECF] text-[#5A6347] flex items-center justify-center">
+                <span className="w-7 h-7 rounded-xl bg-[#F5EFE6]/85 border border-[#E8DECF] text-[#a18314] flex items-center justify-center">
                   <FolderOpen className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -1266,7 +1266,7 @@ export function AdminDashboard({
             >
               <div className="flex items-center justify-between text-xs font-medium text-[#57534E]">
                 <span>Multimedia</span>
-                <span className="w-7 h-7 rounded-xl bg-[#F5EFE6]/85 border border-[#E8DECF] text-[#5A6347] flex items-center justify-center">
+                <span className="w-7 h-7 rounded-xl bg-[#F5EFE6]/85 border border-[#E8DECF] text-[#a18314] flex items-center justify-center">
                   <Layers className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -1549,7 +1549,7 @@ export function AdminDashboard({
                       />
                     </div>
                     <div className="flex-1 min-w-0 space-y-1">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF7EC] text-[#846C12] border border-[#E8D99E]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF7EC] text-[#a18314] border border-[#E8D99E]">
                         <Video className="w-3 h-3" />
                         Video presentación
                       </span>
@@ -1757,7 +1757,7 @@ export function AdminDashboard({
 
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F5EFE6] text-[#5A6347]">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F5EFE6] text-[#a18314]">
                           {item.tipo === 'VIDEO' ? (
                             <Video className="w-3 h-3" />
                           ) : (
@@ -1766,7 +1766,7 @@ export function AdminDashboard({
                           {item.tipo}
                         </span>
                         {idx === 0 ? (
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF7EC] text-[#846C12] border border-[#E8D99E]">
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF7EC] text-[#a18314] border border-[#E8D99E]">
                             Portada (orden 0)
                           </span>
                         ) : (
