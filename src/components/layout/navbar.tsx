@@ -7,15 +7,17 @@ import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Menu, X, ChevronRight, MessageCircle } from 'lucide-react'
 import { buildWhatsAppLink } from '@/lib/whatsapp'
+import SpecularButton from '@/components/ui/specular-button'
 
 const WHATSAPP_CONTACT_URL = buildWhatsAppLink(
   '¡Hola SicaEstudio! Me gustaría hacer una consulta sobre sus diseños personalizados.'
 )
 
 const NAV_LINKS = [
-  { href: '/etiquetas-vinos', label: 'Etiquetas de Vinos' },
+  { href: '/etiquetas-vinos', label: 'Etiquetas Personalizadas' },
   { href: '/albumes-figuritas', label: 'Álbumes de Figuritas' },
   { href: '/proyectos', label: 'Proyectos' },
+  { href: '/sobre-mi', label: 'Sobre mí' },
 ]
 
 export function Navbar() {
@@ -86,7 +88,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-4 py-2 rounded-full text-xs lg:text-sm font-medium transition-all duration-200 select-none active:scale-[0.97] ${
+                  className={`relative whitespace-nowrap px-3.5 lg:px-4 py-2 rounded-full text-xs lg:text-sm font-medium transition-all duration-200 select-none active:scale-[0.97] ${
                     isActive
                       ? 'bg-white text-[#a18314] shadow-sm font-semibold border border-[#E8D99E]/60'
                       : 'text-[#57534E] hover:text-[#1C1917] hover:bg-white/60'
@@ -100,15 +102,30 @@ export function Navbar() {
 
           {/* Botón de Contacto Separado (Color de contraste) y Menú Móvil */}
           <div className="flex items-center gap-2">
-            <a
+            <SpecularButton
               href={WHATSAPP_CONTACT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-[#1C1917] hover:bg-[#2E2825] text-[#FAF7F0] font-medium text-xs sm:text-sm shadow-sm hover:shadow-md transition-all duration-200 active:scale-[0.96]"
+              size="lg"
+              radius={40}
+              tint="#1C1917"
+              tintOpacity={0.94}
+              textColor="#FAF7F0"
+              lineColor="#F0D79E"
+              baseColor="#a18314"
+              intensity={1}
+              idleIntensity={0.35}
+              shineSize={14}
+              shineFade={40}
+              thickness={1.5}
+              glow={1.4}
+              followMouse
+              proximity={250}
+              className="!px-4 !py-2.5 sm:!px-5 sm:!py-2.5 !text-xs sm:!text-sm"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#DDC385]" />
               <span>Contacto</span>
-            </a>
+            </SpecularButton>
 
             {/* Botón de Menú Móvil */}
             <button

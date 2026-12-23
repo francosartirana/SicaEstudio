@@ -376,7 +376,7 @@ export default function ProjectsCatalog({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl max-h-[90svh] rounded-3xl border border-[#E8DECF] bg-white text-[#1C1917] shadow-2xl overflow-hidden flex flex-col touch-auto"
+              className="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl max-h-[90svh] rounded-3xl border border-[#E8DECF] bg-white text-[#1C1917] shadow-2xl overflow-hidden flex flex-col touch-auto"
             >
               {(() => {
                 const mediaList = selectedProduct.media;
@@ -385,8 +385,8 @@ export default function ProjectsCatalog({
                 return (
                   <div className="flex flex-col md:grid md:grid-cols-12 max-h-[90svh] overflow-y-auto overscroll-contain">
                     {/* Galería multimedia del producto */}
-                    <div className="md:col-span-6 bg-[#F5EFE6] relative flex flex-col">
-                      <div className="relative aspect-square w-full overflow-hidden">
+                    <div className="md:col-span-7 bg-[#F5EFE6] relative flex flex-col">
+                      <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[540px] lg:min-h-[620px] md:flex-1 w-full overflow-hidden">
                         {currentMedia ? (
                           currentMedia.tipo === 'VIDEO' ? (
                             <video
@@ -396,15 +396,15 @@ export default function ProjectsCatalog({
                               autoPlay
                               muted
                               playsInline
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-contain bg-[#1C1917]/5"
                             />
                           ) : (
                             <Image
                               src={currentMedia.url}
                               alt={currentMedia.alt_text || selectedProduct.nombre}
                               fill
-                              sizes="(max-width: 768px) 100vw, 384px"
-                              className="object-cover"
+                              sizes="(max-width: 768px) 100vw, 680px"
+                              className="object-contain p-2 sm:p-4"
                             />
                           )
                         ) : null}
@@ -470,7 +470,7 @@ export default function ProjectsCatalog({
                     </div>
 
                     {/* Información completa del producto */}
-                    <div className="md:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-6 relative">
+                    <div className="md:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 relative">
                       <button
                         type="button"
                         onClick={closeProductModal}

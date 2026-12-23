@@ -296,6 +296,7 @@ export default function InfiniteSpiral({
               fill
               sizes="(max-width: 1024px) 150px, 220px"
               priority={prioritizeImages && index < 3}
+              loading={prioritizeImages && index < 3 ? 'eager' : 'lazy'}
               draggable={false}
               style={imageStyle}
             />

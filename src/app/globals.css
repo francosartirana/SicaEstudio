@@ -57,6 +57,78 @@ h1, h2, h3, .font-display {
   font-family: var(--font-sceageus), serif;
 }
 
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+/*
+ * From Uiverse.io by Maximinodotpy - https://uiverse.io/Maximinodotpy/thin-sheep-13
+ * MIT License, Copyright (c) Maximinodotpy (Maxim Maeder)
+ */
+.sica-input-group {
+  position: relative;
+  width: 100%;
+}
+
+.sica-input-group :is(input, textarea) {
+  font-size: 0.9375rem;
+  padding: 0.85em 1em;
+  outline: none;
+  border: 2px solid #E8DECF;
+  background-color: rgba(250, 247, 240, 0.72);
+  border-radius: 20px;
+  width: 100%;
+  color: #1C1917;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.sica-input-group label {
+  font-size: 0.9375rem;
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.85em 0.9em;
+  margin-left: 0.5em;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  color: #57534E;
+  border-radius: 9999px;
+  line-height: 1.2;
+}
+
+.sica-input-group :is(input:focus, input:valid, input[data-filled='true'], textarea:focus, textarea:valid, textarea[data-filled='true']) ~ label {
+  transform: translateY(-50%) scale(0.86);
+  margin: 0;
+  margin-left: 1.15em;
+  padding: 0.2em 0.55em;
+  background-color: #FAF7F0;
+  color: #a18314;
+  font-weight: 600;
+}
+
+.sica-input-group :is(input:focus, input:valid, input[data-filled='true'], textarea:focus, textarea:valid, textarea[data-filled='true']) {
+  border-color: #a18314;
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
 /* Intro splash overlay - se muestra solo si sica-intro-active está en html */
 .sica-intro-overlay {
   display: none;
