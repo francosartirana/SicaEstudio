@@ -52,7 +52,7 @@ export function FoldSend({
       }
       transition={{ duration: 0.65, ease: EASE_OUT }}
       style={{ transformPerspective: 800 }}
-      className={`relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F0] text-sm font-medium transition-colors shadow-[0_10px_28px_rgba(28,25,23,0.18)] hover:shadow-[0_14px_34px_rgba(28,25,23,0.24)] border border-[#DDC385]/25 disabled:opacity-75 cursor-pointer ${className}`}
+      className={`relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F0] text-sm font-medium transition-colors shadow-[0_10px_28px_rgba(28,25,23,0.18)] hover:shadow-[0_14px_34px_rgba(28,25,23,0.24)] border border-[#DDC385]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a18314] disabled:opacity-75 cursor-pointer ${className}`}
     >
       {/* Pliegue dorado diagonal al plegar */}
       <AnimatePresence>

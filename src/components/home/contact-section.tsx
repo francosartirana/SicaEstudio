@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   CheckCircle2,
   AlertCircle,
-  Sparkles,
 } from 'lucide-react'
 import { FoldSend, type FoldSendPhase } from '@/components/ui/fold-send'
 
@@ -187,12 +186,6 @@ export default function ContactSection() {
         />
       )}
 
-      {/* Resplandor decorativo cálido */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-[#F0D79E]/25 blur-3xl -z-0"
-      />
-
       <div className="relative z-10 max-w-3xl mx-auto space-y-10">
         {/* Encabezado */}
         <motion.div
@@ -228,7 +221,7 @@ export default function ContactSection() {
             className="relative"
           >
             {/* Cara frontal: Formulario */}
-            <div className="bg-white/75 backdrop-blur-xl rounded-3xl border border-white/80 ring-1 ring-[#E8DECF]/80 p-6 sm:p-9 shadow-[0_16px_48px_rgba(28,25,23,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] [backface-visibility:hidden]">
+            <div className="bg-white rounded-3xl border border-[#E8DECF] p-6 sm:p-9 shadow-[0_14px_40px_rgba(28,25,23,0.06)] [backface-visibility:hidden]">
           <AnimatePresence>
             {status && (
               <motion.div
@@ -387,7 +380,7 @@ export default function ContactSection() {
             {/* Cara trasera: Mensaje de agradecimiento durante 5 segundos */}
             <div
               aria-hidden={!isFlipped}
-              className="absolute inset-0 bg-white/85 backdrop-blur-xl rounded-3xl border border-white/85 ring-1 ring-[#DDC385]/80 p-8 sm:p-12 shadow-[0_20px_56px_rgba(28,25,23,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-col items-center justify-center text-center gap-5 [backface-visibility:hidden] [transform:rotateY(180deg)]"
+              className="absolute inset-0 bg-white rounded-3xl border border-[#DDC385] p-8 sm:p-12 shadow-[0_18px_48px_rgba(28,25,23,0.08)] flex flex-col items-center justify-center text-center gap-5 [backface-visibility:hidden] [transform:rotateY(180deg)]"
             >
               <motion.div
                 initial={false}
@@ -399,10 +392,6 @@ export default function ContactSection() {
               </motion.div>
 
               <div className="space-y-2 max-w-md">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#a18314]">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Consulta recibida
-                </span>
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] tracking-tight">
                   ¡Gracias por escribirnos!
                 </h3>
@@ -423,7 +412,7 @@ export default function ContactSection() {
                     />
                   )}
                 </div>
-                <p className="text-[11px] text-[#78716C]">
+                <p className="text-[11px] text-[#57534E]">
                   Volviendo al formulario en unos segundos...
                 </p>
               </div>
